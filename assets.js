@@ -1,9 +1,28 @@
-const files={"mobile": ["assets/mobile-0.bin", "assets/mobile-1.bin"], "full": ["assets/full-0.bin", "assets/full-1.bin", "assets/full-2.bin", "assets/full-3.bin"], "light": ["assets/light-0.bin"], "floor": ["assets/floor-0.bin"], "actor": ["assets/actor-0.bin"]}
+const files={"compact": ["assets/compact-0.bin"], "soft": ["assets/soft-0.bin"], "full": ["assets/full-0.bin", "assets/full-1.bin", "assets/full-2.bin", "assets/full-3.bin"], "light": ["assets/light-0.bin"], "floor": ["assets/floor-0.bin"], "actor": ["assets/actor-0.bin"]}
+const sizes={"compact": 7815112, "soft": 372179, "full": 76407138, "light": 2588819, "floor": 122014, "actor": 6314537}
+const progress=new Map()
+function update(){
+ const msg=document.getElementById('msg')
+ if(msg.hidden||msg.dataset.error)return
+ let total=0,loaded=0
+ for(const [key,v] of progress){total+=sizes[key];loaded+=v}
+ msg.textContent=loaded>=total?'正在准备场景…':'正在载入廊桥　'+Math.floor(100*loaded/total)+'%'
+}
 export async function unpack(key){
+ progress.set(key,0)
  const blobs=await Promise.all(files[key].map(async url=>{
   const response=await fetch(url)
   if(!response.ok)throw Error(url+' '+response.status)
-  return response.blob()
+  if(!response.body)return response.blob()
+  const reader=response.body.getReader(),chunks=[]
+  while(true){
+   const {value,done}=await reader.read()
+   if(done)break
+   chunks.push(value)
+   progress.set(key,progress.get(key)+value.length)
+   update()
+  }
+  return new Blob(chunks)
  }))
  const blob=new Blob(blobs)
  if(typeof DecompressionStream!=='undefined')

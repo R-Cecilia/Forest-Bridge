@@ -1,8 +1,8 @@
-import {unpack} from './assets.js'
+import {unpack} from './assets.js?v=2'
 import {controls} from './controls.js'
 import {Responses} from './responses.js'
 import {Floor} from './navigation.js'
-import {attachHero} from './hero.js'
+import {attachHero} from './hero.js?v=2'
 import {starMaterial} from './starlight.js'
 import {Lighting,detect} from './lighting.js'
 import {visitors} from './people.js'
@@ -122,20 +122,13 @@ async function main(){
  const [clearance,,asset,bin,leaf,...prints]=await Promise.all([
  unpack('floor'),
  attachHero(crowd.people[0],night),
- unpack(mobile?'mobile':'full').then(data=>new GLTFLoader().parseAsync(data,'')),
- unpack('light'),loader.loadAsync('model/T_LeafIslands18.png'),
- ...[1,2,3,4,5].map(i=>loader.loadAsync('model/T_Print0'+i+'.png'))])
+ mobile?Promise.all([unpack('compact'),import('./lib/meshopt.js')]).then(([data,m])=>new GLTFLoader().setMeshoptDecoder(m.MeshoptDecoder).parseAsync(data,'')):unpack('full').then(data=>new GLTFLoader().parseAsync(data,'')),
+ unpack(mobile?'soft':'light'),loader.loadAsync('model/T_LeafIslands18.png'),
+ ...[1,2,3,4,5].map(i=>loader.loadAsync(mobile?'model/art'+i+'.webp':'model/T_Print0'+i+'.png'))])
  crowd.floor=new Floor(new Uint8Array(clearance))
- await Promise.all(prints.map(async t=>{
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=mobile?2:8
-  if(mobile){
-   const img=t.image
-   t.image=await createImageBitmap(img,{resizeWidth:Math.round(1024*img.width/img.height),resizeHeight:1024,resizeQuality:'high',imageOrientation:'flipY',colorSpaceConversion:'none'})
-   t.flipY=false;t.needsUpdate=true
-  }
- }))
+ prints.forEach(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=mobile?2:8})
  leaf.flipY=false
- const grid=new T.Data3DTexture(new Uint8Array(bin),128,64,224)
+ const grid=new T.Data3DTexture(new Uint8Array(bin),...(mobile?[64,32,112]:[128,64,224]))
  grid.format=T.RGBAFormat;grid.minFilter=grid.magFilter=T.LinearFilter;grid.needsUpdate=true
  const uniforms={night,levels,lamps:{value:response.lamps},focusLight:{value:response.accent},canopy:{value:response.canopy},poster:{value:response.poster},clockTime:{value:0},strength:{value:crowd.strength},steps:{value:crowd.steps},grid:{value:grid},leaf:{value:leaf}}
  prints.forEach((t,i)=>uniforms['art'+i]={value:t})
@@ -236,6 +229,6 @@ async function main(){
  }
  update(time)
 }
-main().catch(e=>{msg.textContent='载入失败，请刷新页面重试。'+e.message;console.error(e)})
+main().catch(e=>{msg.dataset.error='1';msg.textContent='载入失败，请刷新页面重试。'+e.message;console.error(e)})
 
 

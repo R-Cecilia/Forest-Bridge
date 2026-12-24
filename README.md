@@ -1,4 +1,4 @@
-# 林隙浮页 · 廊桥空间漫游
+# 林隙浮页
 
 **仅供非商业课程展览与在线体验。未经相关权利人许可，禁止提取、转载、二次传播或重新发布本项目中的人物模型、贴图和动作资源。**
 
@@ -33,3 +33,5 @@
 ## 第三方软件
 
 网页渲染使用 [Three.js](https://threejs.org/)，保留其 [MIT 许可](./lib/LICENSE)。压缩兼容模块使用 fflate，见 [fflate 许可](./lib/fflate-LICENSE.txt)。第三方软件遵循各自的许可证，软件许可不涵盖人物模型与展览素材。
+
+移动场景使用 [meshoptimizer](https://github.com/zeux/meshoptimizer) 编解码，保留其 [MIT 许可](./lib/meshoptimizer-LICENSE.md)。
