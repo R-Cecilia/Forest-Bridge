@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>林隙浮页 · 荧的廊桥漫游</title>
+
+<link rel="stylesheet" href="exhibit.css">
+<body>
+<header>
+ <div class="brand"><b>林隙浮页</b><small>廊桥漫游　/　22</small></div>
+ <nav id="cams"><button>自由视角</button><button>角色漫游</button><button>自动展映</button></nav>
+ <div class="tools"><nav id="mode"><button>☀ 白天</button><button>☾ 夜晚</button></nav>
+ <button id="menu" aria-expanded="false" aria-controls="settings"><i></i>展览设置</button></div>
+</header>
+<button id="shade" hidden aria-label="关闭设置"></button>
+<aside id="settings" hidden>
+ <div class="row"><h2>展览设置</h2><button id="close" aria-label="关闭设置">×</button></div>
+ <h3>场景人数</h3><nav id="counts"><button>空场</button><button>3 人</button><button>6 人</button><button>12 人</button></nav>
+ <details id="panel" open><summary><output id="state">灯光联动</output><strong id="total"></strong></summary>
+<nav id="logic"><button class="on">自动感应</button><button>设计演示</button></nav>
+<div><label for="layout">6 人分布</label><select id="layout"><option value="0">分散活动</option><option value="1">全员通行</option><option value="2">半数阅读</option><option value="3">全员阅读</option></select></div>
+<div><button id="less" aria-label="减一人">−</button><label id="zones"></label><button id="more" aria-label="加一人">＋</button></div>
+<div><label>氛围光</label><progress max="100" id="base"></progress><strong id="baseVal"></strong></div>
+<div><label>互动光</label><progress max="100" id="motion"></progress><strong id="motionVal"></strong></div>
+<p id="note"></p></details>
+ <section id="places"><h3>切换机位</h3></section>
+ <div class="row"><button id="pause">暂停</button><button id="reset">回到起点</button></div>
+<p style="font-size:11px;color:#bbcfcc">课程展示 · 角色荧（复地重天）<br>模型来源 miHoYo　模型编辑 葵岚<br>© 上海米哈游网络科技股份有限公司<br>仅供在线体验，未经许可禁止提取或二次传播。<br><a style="color:#fff1cd" href="https://github.com/R-Cecilia/Forest-Bridge#readme" target="_blank" rel="noopener">完整署名与使用说明</a></p></aside>
+<div id="pad" aria-label="移动摇杆"><i></i></div>
+<button id="boost" aria-pressed="false">加速</button>
+<button hidden id="interact"></button>
+<div id="msg" role="status">正在载入廊桥</div>
+<footer><nav id="views"></nav><span></span></footer>
+<script type="importmap">{"imports":{"three":"./lib/build/three.module.min.js"}}</script>
+<script type="module" src="scene.js"></script></html>
