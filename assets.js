@@ -1,5 +1,5 @@
-const files={"compact": ["assets/compact-0.bin"], "soft": ["assets/soft-0.bin"], "full": ["assets/full-0.bin", "assets/full-1.bin", "assets/full-2.bin", "assets/full-3.bin"], "light": ["assets/light-0.bin"], "floor": ["assets/floor-0.bin"], "actor": ["assets/actor-0.bin"]}
-const sizes={"compact": 7815112, "soft": 372179, "full": 76407138, "light": 2588819, "floor": 122014, "actor": 6314537}
+const files={"stream": ["assets/stream-0.bin"], "motion": ["assets/motion-0.bin"], "soft": ["assets/soft-0.bin"], "full": ["assets/full-0.bin", "assets/full-1.bin", "assets/full-2.bin", "assets/full-3.bin"], "light": ["assets/light-0.bin"], "floor": ["assets/floor-0.bin"], "actor": ["assets/actor-0.bin"]}
+const sizes={"stream": 6249039, "motion": 2251789, "soft": 372179, "full": 76407138, "light": 2588819, "floor": 122014, "actor": 6314537}
 const progress=new Map()
 function update(){
  const msg=document.getElementById('msg')
@@ -11,7 +11,8 @@ function update(){
 export async function unpack(key){
  progress.set(key,0)
  const blobs=await Promise.all(files[key].map(async url=>{
-  const response=await fetch(url)
+  const response=await (window.earlyAssets?.get(url) || fetch(url))
+  window.earlyAssets?.delete(url)
   if(!response.ok)throw Error(url+' '+response.status)
   if(!response.body)return response.blob()
   const reader=response.body.getReader(),chunks=[]

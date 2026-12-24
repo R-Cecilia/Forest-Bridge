@@ -1,5 +1,18 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>林隙浮页</title><link rel="modulepreload" href="lib/build/three.module.min.js"><link rel="modulepreload" href="lib/build/three.core.min.js">
 
+<script>
+{
+ const quality=new URLSearchParams(location.search).get('quality')
+ if(quality==='mobile'||(quality!=='full'&&matchMedia('(pointer:coarse)').matches)){
+  window.earlyAssets=new Map()
+  for(const url of ['assets/stream-0.bin','assets/motion-0.bin','assets/soft-0.bin','assets/floor-0.bin']){
+   const response=fetch(url,{cache:'force-cache'})
+   response.catch(()=>{})
+   window.earlyAssets.set(url,response)
+  }
+ }
+}
+</script>
 <link rel="stylesheet" href="exhibit.css">
 <body>
 <header>
@@ -28,4 +41,4 @@
 <div id="msg" role="status">正在载入廊桥</div>
 <footer><nav id="views"></nav><span></span></footer>
 <script type="importmap">{"imports":{"three":"./lib/build/three.module.min.js"}}</script>
-<script type="module" src="scene.js?v=2"></script></html>
+<script type="module" src="scene.js?v=3"></script></html>

@@ -1,11 +1,11 @@
-import {unpack} from './assets.js?v=2'
+import {unpack} from './assets.js?v=3'
 import {makeFoot} from './feet.js'
 import {Gait} from './motion.js'
 import * as T from 'three'
 import {GLTFLoader} from './lib/examples/jsm/loaders/GLTFLoader.js'
 
-export async function attachHero(player,night){
- const {scene:model,animations}=await unpack('actor').then(data=>new GLTFLoader().parseAsync(data,''))
+export async function attachHero(player,night,mobile){
+ const {scene:model,animations}=await unpack(mobile?'motion':'actor').then(data=>new GLTFLoader().parseAsync(data,''))
  const mixer=new T.AnimationMixer(model)
  model.traverse(o=>{
   if(!o.isMesh)return

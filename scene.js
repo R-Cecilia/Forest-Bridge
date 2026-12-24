@@ -1,8 +1,8 @@
-import {unpack} from './assets.js?v=2'
+import {unpack} from './assets.js?v=3'
 import {controls} from './controls.js'
 import {Responses} from './responses.js'
 import {Floor} from './navigation.js'
-import {attachHero} from './hero.js?v=2'
+import {attachHero} from './hero.js?v=3'
 import {starMaterial} from './starlight.js'
 import {Lighting,detect} from './lighting.js'
 import {visitors} from './people.js'
@@ -121,8 +121,8 @@ async function main(){
  const loader=new T.TextureLoader()
  const [clearance,,asset,bin,leaf,...prints]=await Promise.all([
  unpack('floor'),
- attachHero(crowd.people[0],night),
- mobile?Promise.all([unpack('compact'),import('./lib/meshopt.js')]).then(([data,m])=>new GLTFLoader().setMeshoptDecoder(m.MeshoptDecoder).parseAsync(data,'')):unpack('full').then(data=>new GLTFLoader().parseAsync(data,'')),
+ attachHero(crowd.people[0],night,mobile),
+ mobile?Promise.all([unpack('stream'),import('./lib/meshopt.js')]).then(([data,m])=>new GLTFLoader().setMeshoptDecoder(m.MeshoptDecoder).parseAsync(data,'')):unpack('full').then(data=>new GLTFLoader().parseAsync(data,'')),
  unpack(mobile?'soft':'light'),loader.loadAsync('model/T_LeafIslands18.png'),
  ...[1,2,3,4,5].map(i=>loader.loadAsync(mobile?'model/art'+i+'.webp':'model/T_Print0'+i+'.png'))])
  crowd.floor=new Floor(new Uint8Array(clearance))
