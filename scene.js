@@ -1,8 +1,8 @@
-import {unpack} from './assets.js?v=3'
+import {unpack} from './assets.js?v=4'
 import {controls} from './controls.js'
 import {Responses} from './responses.js'
 import {Floor} from './navigation.js'
-import {attachHero} from './hero.js?v=3'
+import {attachHero} from './hero.js?v=4'
 import {starMaterial} from './starlight.js'
 import {Lighting,detect} from './lighting.js'
 import {visitors} from './people.js'
@@ -122,8 +122,8 @@ async function main(){
  const [clearance,,asset,bin,leaf,...prints]=await Promise.all([
  unpack('floor'),
  attachHero(crowd.people[0],night,mobile),
- mobile?Promise.all([unpack('stream'),import('./lib/meshopt.js')]).then(([data,m])=>new GLTFLoader().setMeshoptDecoder(m.MeshoptDecoder).parseAsync(data,'')):unpack('full').then(data=>new GLTFLoader().parseAsync(data,'')),
- unpack(mobile?'soft':'light'),loader.loadAsync('model/T_LeafIslands18.png'),
+ mobile?Promise.all([unpack('sorted'),import('./lib/meshopt.js')]).then(([data,m])=>new GLTFLoader().setMeshoptDecoder(m.MeshoptDecoder).parseAsync(data,'')):unpack('full').then(data=>new GLTFLoader().parseAsync(data,'')),
+ unpack(mobile?'soft':'light'),loader.loadAsync('model/path.webp'),
  ...[1,2,3,4,5].map(i=>loader.loadAsync(mobile?'model/art'+i+'.webp':'model/T_Print0'+i+'.png'))])
  crowd.floor=new Floor(new Uint8Array(clearance))
  prints.forEach(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=mobile?2:8})
@@ -178,7 +178,7 @@ async function main(){
  `
  if(n==='Floor')fx+=`
  vec4 mask=texture2D(leaf,(wp.xz*vec2(1.,-1.)-vec2(88.,110.))/vec2(10.24,20.48));
- outgoingLight+=night*(mask.a*vec3(.34,.135,.036)*levels[6]+vec3(.08,.74,.54)*(mask.r*levels[5]*.235+glow*(.014+mask.r*.46)));`
+ outgoingLight+=night*(mask.g*vec3(.34,.135,.036)*levels[6]+vec3(.08,.74,.54)*(mask.r*levels[5]*.235+glow*(.014+mask.r*.46)));`
  if(n==='Risers')fx+='outgoingLight+=night*vec3(1.,.54,.2)*(.53*levels[4]+.65*glow);'
  if(n==='Trellis'||n==='FineCable')fx+='outgoingLight+=night*vec3(.23,.128,.045)*(levels[3]+.4*glow)*smoothstep(15.8,16.25,wp.y);'
  if(/IslandEdge|IslandDash|Rim|Aperture|RailOpal|ArchOpal|ReadingOpal/.test(n)){

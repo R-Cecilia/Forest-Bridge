@@ -1,4 +1,4 @@
-import {unpack} from './assets.js?v=3'
+import {unpack} from './assets.js?v=4'
 import {makeFoot} from './feet.js'
 import {Gait} from './motion.js'
 import * as T from 'three'
